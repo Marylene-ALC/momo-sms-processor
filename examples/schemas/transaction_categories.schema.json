@@ -1,0 +1,16 @@
+{
+  "title": "transaction_categories",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category_id", "category_name"],
+  "properties": {
+    "category_id": { "type": "string", "format": "uuid" },
+    "category_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "code_pattern": { "type": ["string", "null"], "maxLength": 30 }
+  }
+}

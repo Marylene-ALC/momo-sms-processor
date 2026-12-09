@@ -1,0 +1,15 @@
+{
+  "title": "users",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "phone", "user_type"],
+  "properties": {
+    "user_id": { "type": "string", "format": "uuid" },
+    "phone": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "\\S" },
+    "display_name": { "type": ["string", "null"], "maxLength": 150 },
+    "user_type": {
+      "type": "string",
+      "enum": ["CUSTOMER", "MERCHANT", "UTILITY", "AGENT", "SYSTEM"]
+    }
+  }
+}

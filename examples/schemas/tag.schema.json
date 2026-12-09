@@ -1,0 +1,15 @@
+{
+  "title": "tag",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tag_id", "tag_name"],
+  "properties": {
+    "tag_id": { "type": "string", "format": "uuid" },
+    "tag_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "\\S"
+    }
+  }
+}

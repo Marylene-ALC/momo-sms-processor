@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "frameworks": [],
+  "topLevelDirs": [
+    "database",
+    "docs",
+    "examples"
+  ],
+  "moduleMap": {
+    "database": "project module",
+    "docs": "documentation",
+    "examples": "project module"
+  },
+  "dependencies": [],
+  "lastUpdated": 1796834002045
+}

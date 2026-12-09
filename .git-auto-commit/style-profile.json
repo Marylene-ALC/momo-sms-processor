@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sampleSize": 3,
+  "dominantConvention": "mixed",
+  "confidence": 0,
+  "prefixDistribution": {},
+  "scopeUsageRate": 0,
+  "commonScopes": [],
+  "avgSummaryLength": 21,
+  "capitalizationStyle": "capitalized",
+  "endsWithPeriod": false,
+  "usesImperativeMood": false,
+  "emojiUsageRate": 0,
+  "bodyUsageRate": 0,
+  "footerPatterns": [],
+  "topVerbs": [
+    "added",
+    "initial"
+  ],
+  "tone": "terse",
+  "lastUpdated": 1796834002299,
+  "historyHash": "f29cd9c735d5c949c9073fb56bcb8c0c53971a60"
+}

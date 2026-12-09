@@ -1,0 +1,13 @@
+{
+  "title": "system_logs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["log_id", "logged_at", "log_level", "message"],
+  "properties": {
+    "log_id": { "type": "integer", "minimum": 1 },
+    "transaction_id": { "type": ["string", "null"], "format": "uuid" },
+    "logged_at": { "type": "string", "format": "date-time" },
+    "log_level": { "type": "string", "enum": ["INFO", "WARN", "ERROR"] },
+    "message": { "type": "string", "minLength": 1, "pattern": "\\S" }
+  }
+}

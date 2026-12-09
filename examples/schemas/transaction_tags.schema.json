@@ -1,0 +1,11 @@
+{
+  "title": "transaction_tags",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transaction_id", "tag_id", "tagged_at"],
+  "properties": {
+    "transaction_id": { "type": "string", "format": "uuid" },
+    "tag_id": { "type": "string", "format": "uuid" },
+    "tagged_at": { "type": "string", "format": "date-time" }
+  }
+}

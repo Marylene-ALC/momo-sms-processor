@@ -1,0 +1,7 @@
+{
+  "log_id": 4,
+  "transaction_id": "33333333-3333-4333-8333-333333333303",
+  "logged_at": "2024-06-08T10:15:05+02:00",
+  "log_level": "INFO",
+  "message": "Parsed merchant payment with reference 483920194"
+}

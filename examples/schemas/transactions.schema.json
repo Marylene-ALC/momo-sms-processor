@@ -1,0 +1,144 @@
+{
+  "title": "transactions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transaction_id",
+    "category_id",
+    "amount",
+    "currency",
+    "transaction_timestamp",
+    "status",
+    "raw_body"
+  ],
+  "properties": {
+    "transaction_id": { "type": "string", "format": "uuid" },
+    "sender_user_id": { "type": ["string", "null"], "format": "uuid" },
+    "recipient_user_id": { "type": ["string", "null"], "format": "uuid" },
+    "category_id": { "type": "string", "format": "uuid" },
+    "reference": { "type": ["string", "null"], "maxLength": 64 },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9999999999999.99,
+      "multipleOf": 0.01
+    },
+    "fee": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 9999999999999.99,
+      "multipleOf": 0.01
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3,
+      "pattern": "^\\S.{1}\\S$"
+    },
+    "transaction_timestamp": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED", "FAILED", "PENDING", "ALERT"]
+    },
+    "balance_after": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 9999999999999.99,
+      "multipleOf": 0.01
+    },
+    "raw_body": { "type": "string" },
+    "sender_user": {
+      "oneOf": [
+        { "$ref": "#/$defs/user" },
+        { "type": "null" }
+      ]
+    },
+    "recipient_user": {
+      "oneOf": [
+        { "$ref": "#/$defs/user" },
+        { "type": "null" }
+      ]
+    },
+    "transaction_category": {
+      "oneOf": [
+        { "$ref": "#/$defs/transaction_category" },
+        { "type": "null" }
+      ]
+    },
+    "transaction_tags": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/transaction_tag" }
+    },
+    "system_logs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/system_log" }
+    }
+  },
+  "$defs": {
+    "user": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_id", "phone", "user_type"],
+      "properties": {
+        "user_id": { "type": "string", "format": "uuid" },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "\\S" },
+        "display_name": { "type": ["string", "null"], "maxLength": 150 },
+        "user_type": {
+          "type": "string",
+          "enum": ["CUSTOMER", "MERCHANT", "UTILITY", "AGENT", "SYSTEM"]
+        }
+      }
+    },
+    "transaction_category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category_id", "category_name"],
+      "properties": {
+        "category_id": { "type": "string", "format": "uuid" },
+        "category_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "code_pattern": { "type": ["string", "null"], "maxLength": 30 }
+      }
+    },
+    "transaction_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transaction_id", "tag_id", "tagged_at"],
+      "properties": {
+        "transaction_id": { "type": "string", "format": "uuid" },
+        "tag_id": { "type": "string", "format": "uuid" },
+        "tagged_at": { "type": "string", "format": "date-time" },
+        "tag": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tag_id", "tag_name"],
+          "properties": {
+            "tag_id": { "type": "string", "format": "uuid" },
+            "tag_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "system_log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["log_id", "logged_at", "log_level", "message"],
+      "properties": {
+        "log_id": { "type": "integer", "minimum": 1 },
+        "transaction_id": { "type": ["string", "null"], "format": "uuid" },
+        "logged_at": { "type": "string", "format": "date-time" },
+        "log_level": { "type": "string", "enum": ["INFO", "WARN", "ERROR"] },
+        "message": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    }
+  }
+}

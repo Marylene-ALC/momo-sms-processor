@@ -1,0 +1,60 @@
+{
+  "transaction_id": "33333333-3333-4333-8333-333333333302",
+  "sender_user_id": "11111111-1111-4111-8111-111111111101",
+  "recipient_user_id": "11111111-1111-4111-8111-111111111103",
+  "category_id": "22222222-2222-4222-8222-222222222202",
+  "reference": null,
+  "amount": 400.00,
+  "fee": 20.00,
+  "currency": "RWF",
+  "transaction_timestamp": "2024-06-07T16:51:27+02:00",
+  "status": "COMPLETED",
+  "balance_after": 16890.00,
+  "raw_body": "*165*S*400 RWF transferred to Robert Brown (250788999999) from 36521838 at 2024-06-07 16:51:27 . Fee was: 20 RWF. New balance: 16890 RWF.",
+  "sender_user": {
+    "user_id": "11111111-1111-4111-8111-111111111101",
+    "phone": "36521838",
+    "display_name": "Account Holder",
+    "user_type": "CUSTOMER"
+  },
+  "recipient_user": {
+    "user_id": "11111111-1111-4111-8111-111111111103",
+    "phone": "250788999999",
+    "display_name": "Robert Brown",
+    "user_type": "CUSTOMER"
+  },
+  "transaction_category": {
+    "category_id": "22222222-2222-4222-8222-222222222202",
+    "category_name": "P2P Transfer",
+    "code_pattern": "*165*S*"
+  },
+  "transaction_tags": [
+    {
+      "transaction_id": "33333333-3333-4333-8333-333333333302",
+      "tag_id": "44444444-4444-4444-8444-444444444401",
+      "tagged_at": "2024-06-07T16:51:36+02:00",
+      "tag": {
+        "tag_id": "44444444-4444-4444-8444-444444444401",
+        "tag_name": "Peer Transfer"
+      }
+    },
+    {
+      "transaction_id": "33333333-3333-4333-8333-333333333302",
+      "tag_id": "44444444-4444-4444-8444-444444444405",
+      "tagged_at": "2024-06-07T16:52:00+02:00",
+      "tag": {
+        "tag_id": "44444444-4444-4444-8444-444444444405",
+        "tag_name": "Needs Review"
+      }
+    }
+  ],
+  "system_logs": [
+    {
+      "log_id": 3,
+      "transaction_id": "33333333-3333-4333-8333-333333333302",
+      "logged_at": "2024-06-07T16:51:35+02:00",
+      "log_level": "WARN",
+      "message": "Parsed *165*S* transfer without explicit TxId reference"
+    }
+  ]
+}
